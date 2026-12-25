@@ -73,6 +73,52 @@
     sections.forEach(function (section) { navObserver.observe(section); });
   }
 
+  /* ---------- WhatsApp form ---------- */
+  var WA_NUMBER = "918918288236";
+  var waForm = document.getElementById("apply");
+  if (waForm) {
+    var errBox = document.getElementById("form-error");
+    function val(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+    function markInvalid(id, bad) {
+      var el = document.getElementById(id);
+      if (el) el.setAttribute("aria-invalid", bad ? "true" : "false");
+    }
+    waForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = val("f-name"), age = val("f-age"), city = val("f-city"),
+          goal = val("f-goal"), diet = val("f-diet"), program = val("f-program"), msg = val("f-message");
+      var missing = [];
+      if (!name) missing.push("name"); markInvalid("f-name", !name);
+      if (!age) missing.push("age"); markInvalid("f-age", !age);
+      if (!city) missing.push("city"); markInvalid("f-city", !city);
+      if (!program) missing.push("program"); markInvalid("f-program", !program);
+      if (missing.length) {
+        errBox.hidden = false;
+        errBox.textContent = "Please fill: " + missing.join(", ") + ".";
+        var firstBad = document.querySelector('[aria-invalid="true"]');
+        if (firstBad) firstBad.focus();
+        return;
+      }
+      errBox.hidden = true;
+      var lines = [
+        "Hi Suman, I want to start training.",
+        "",
+        "Name: " + name,
+        "Age: " + age,
+        "City: " + city
+      ];
+      if (goal) lines.push("Goal: " + goal);
+      if (diet) lines.push("Diet: " + diet);
+      lines.push("Program: " + program);
+      if (msg) lines.push("", "Message: " + msg);
+      var url = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+      window.open(url, "_blank", "noopener");
+    });
+    waForm.addEventListener("input", function (e) {
+      if (e.target && e.target.id) markInvalid(e.target.id, false);
+    });
+  }
+
   /* ---------- back to top ---------- */
   var toTop = document.getElementById("to-top");
   if (toTop) {

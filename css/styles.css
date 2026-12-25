@@ -169,8 +169,25 @@ a { color: inherit; }
 .whatsapp-block-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 24px; margin-bottom: 12px; }
 .whatsapp-block-index { margin: 0; font: 500 11px var(--font-mono); color: var(--color-accent); letter-spacing: .12em; text-transform: uppercase; }
 .whatsapp-block-title { margin: 0; font: 800 clamp(30px, 4.5vw, 48px)/1 var(--font-heading); text-transform: uppercase; }
-.whatsapp-block-copy { margin: 0 0 16px; max-width: 52ch; color: var(--color-muted); }
-.whatsapp-number { margin: 0 0 24px; font: 700 clamp(26px, 5vw, 40px)/1 var(--font-mono); letter-spacing: .04em; }
+.whatsapp-block-copy { margin: 0 0 24px; max-width: 52ch; color: var(--color-muted); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field--full { grid-column: 1 / -1; }
+.field label { font: 500 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px;
+  background: var(--color-bg); color: var(--color-text);
+  border: 1px solid var(--color-border); border-radius: 0;
+  font: 400 16px var(--font-body);
+}
+.field textarea { min-height: 96px; resize: vertical; }
+.field input::placeholder, .field textarea::placeholder { color: #6b6963; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--color-accent); outline-offset: 0; border-color: var(--color-accent); }
+.field input[aria-invalid="true"], .field select[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: #EF4444; }
+.form-error { margin: 16px 0 0; padding: 10px 14px; border: 1px solid #EF4444; color: #FCA5A5; font: 400 13px var(--font-mono); }
+.form-submit { margin-top: 20px; width: 100%; }
+.form-note { margin: 12px 0 0; font: 400 11px var(--font-mono); color: var(--color-muted); letter-spacing: .04em; }
+@media (max-width: 767px) { .form-grid { grid-template-columns: 1fr; gap: 12px; } }
 .wa-float {
   position: fixed; left: max(20px, env(safe-area-inset-left)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 60;
   width: 52px; height: 52px; display: grid; place-items: center;

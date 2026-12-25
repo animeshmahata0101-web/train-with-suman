@@ -189,15 +189,66 @@
 
         <p class="services-note">Not sure which one fits? <a href="https://wa.me/918918288236?text=Hi%20Suman%2C%20I%20want%20to%20start%20training.%20Please%20guide%20me." target="_blank" rel="noopener noreferrer">Send me a WhatsApp message</a> — we'll figure it out together.</p>
 
-        <div id="apply" class="whatsapp-block">
+        <form id="apply" class="whatsapp-block" novalidate>
           <div class="whatsapp-block-head">
-            <p class="whatsapp-block-index">APPLY &nbsp;/&nbsp; WHATSAPP</p>
-            <h3 class="whatsapp-block-title">Start on WhatsApp</h3>
+            <p class="whatsapp-block-index">APPLY &nbsp;/&nbsp; 1 MIN</p>
+            <h3 class="whatsapp-block-title">Train with Suman</h3>
           </div>
-          <p class="whatsapp-block-copy">Tap below and send the message. Suman will reply with the plan and next step.</p>
-          <p class="whatsapp-number">8918288236</p>
-          <a class="btn btn--solid" href="https://wa.me/918918288236?text=Hi%20Suman%2C%0AName%3A%0AAge%3A%0ACity%3A%0AGoal%3A%0AProgram%20interested%20in%3A%20%0A" target="_blank" rel="noopener noreferrer">Message on WhatsApp <span aria-hidden="true">&rarr;</span></a>
-        </div>
+          <p class="whatsapp-block-copy">Fill this in. Tap <strong>Send on WhatsApp</strong> and your details will reach Suman directly on <strong>8918288236</strong>.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Full Name <span aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" placeholder="Your name" required autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="f-age">Age <span aria-hidden="true">*</span></label>
+              <input id="f-age" name="age" type="text" inputmode="numeric" placeholder="e.g. 19" required />
+            </div>
+            <div class="field">
+              <label for="f-city">City <span aria-hidden="true">*</span></label>
+              <input id="f-city" name="city" type="text" placeholder="e.g. Jhargram" required />
+            </div>
+            <div class="field">
+              <label for="f-goal">Main Goal</label>
+              <select id="f-goal" name="goal">
+                <option value="">Select goal</option>
+                <option>Fat Loss</option>
+                <option>Muscle Gain</option>
+                <option>Strength</option>
+                <option>Body Recomposition</option>
+                <option>General Fitness</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-diet">Diet Preference</label>
+              <select id="f-diet" name="diet">
+                <option value="">Select diet</option>
+                <option>Veg</option>
+                <option>Non-veg</option>
+                <option>Vegan</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-program">Program <span aria-hidden="true">*</span></label>
+              <select id="f-program" name="program" required>
+                <option value="">Select program</option>
+                <option value="1-on-1 Personal Training (₹349/month)">1-on-1 Personal Training — ₹349/month</option>
+                <option value="Custom Diet Plan (₹99 one-time)">Custom Diet Plan — ₹99 one-time</option>
+                <option value="Online Coaching">Online Coaching</option>
+                <option value="Transformation Program">Transformation Program</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="f-message">Message (optional)</label>
+              <textarea id="f-message" name="message" rows="3" placeholder="Your height, weight, routine — anything helpful"></textarea>
+            </div>
+          </div>
+
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn--solid form-submit">Send on WhatsApp <span aria-hidden="true">&rarr;</span></button>
+          <p class="form-note">Opens WhatsApp with your message ready to send. No account needed.</p>
+        </form>
       </div>
     </section>
 
