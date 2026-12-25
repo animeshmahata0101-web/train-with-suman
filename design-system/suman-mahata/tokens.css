@@ -1,0 +1,36 @@
+/* Suman Mahata — design tokens
+   Source: ui-ux-pro-max verified results (Brutalism / Sports-Fitness type /
+   Fitness-Gym dark palette), manually written because os.link is unavailable.
+   Overrides: flat, dark-only, no gradient/blur/glow, minimal motion. */
+
+:root {
+  --color-bg: #0B0B0C;
+  --color-surface: #141414;
+  --color-surface-2: #1A1A1A;
+  --color-text: #F5F3EE;
+  --color-muted: #A3A19B;
+  --color-border: #2E2E2E;
+  --color-accent: #F97316;
+  --color-accent-soft: #FB923C;
+  --color-green: #22C55E;
+  --color-on-accent: #0B0B0C;
+
+  --font-heading: "Barlow Condensed", Impact, sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-bengali: "Noto Sans Bengali", sans-serif;
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 72px;
+  --space-4xl: 104px;
+
+  --header-height: 72px;
+  --maxw: 1240px;
+  --dur: 220ms;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
